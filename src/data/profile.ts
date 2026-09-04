@@ -108,6 +108,7 @@ export interface ProfileData {
   };
   assets: {
     profileImage: string;
+    calligraphyLogo?: string;
     initials: string;
     cvPdf: string;
     cvDocx: string;
@@ -340,6 +341,7 @@ export const profileData: ProfileData = {
   },
   assets: {
     profileImage: "/images/tawhid-profile.jpg",
+    calligraphyLogo: "/images/tawhid-calligraphy-logo-clean.png",
     initials: "MT",
     cvPdf: "/documents/Mohammad_Tawhid_Academic_CV.pdf",
     cvDocx: "/documents/Mohammad_Tawhid_Academic_CV.docx",

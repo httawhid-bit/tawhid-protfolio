@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { navLinks } from "@/data/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageBadge } from "./LanguageBadge";
+import { withBasePath } from "@/lib/utils";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 export const Navbar: React.FC = () => {
@@ -42,9 +44,18 @@ export const Navbar: React.FC = () => {
           {/* Logo */}
           <a
             href="#"
-            className="group flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900 dark:text-white"
+            className="group flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 dark:text-white"
           >
-            <span className="font-serif italic text-emerald-500 font-bold text-2xl">ط</span>
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 p-1 group-hover:border-amber-400/60 transition-all shadow-sm">
+              <Image
+                src={withBasePath("/images/tawhid-calligraphy-logo-clean.png")}
+                alt="Tawhid Calligraphy Logo"
+                width={36}
+                height={36}
+                className="w-full h-full object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+                priority
+              />
+            </div>
             <span>
               Tawhid<span className="text-emerald-500 group-hover:text-amber-400 transition-colors">.</span>
             </span>

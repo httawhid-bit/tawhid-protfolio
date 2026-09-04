@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { profileData } from "@/data/profile";
 import { navLinks } from "@/data/navigation";
 import { withBasePath } from "@/lib/utils";
@@ -30,8 +31,16 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-10">
           {/* Brand & Identity */}
           <div className="space-y-3 max-w-sm">
-            <div className="flex items-center gap-2">
-              <span className="font-serif italic text-emerald-500 font-bold text-2xl">ط</span>
+            <div className="flex items-center gap-2.5">
+              <div className="relative w-9 h-9 flex items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 p-1 shadow-sm">
+                <Image
+                  src={withBasePath("/images/tawhid-calligraphy-logo-clean.png")}
+                  alt="Tawhid Calligraphy Logo"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-contain filter drop-shadow-sm"
+                />
+              </div>
               <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                 {name.en}
               </span>
