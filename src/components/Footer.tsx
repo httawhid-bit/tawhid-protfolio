@@ -3,6 +3,7 @@
 import React from "react";
 import { profileData } from "@/data/profile";
 import { navLinks } from "@/data/navigation";
+import { withBasePath } from "@/lib/utils";
 import {
   MapPin,
   ArrowUp,
@@ -95,7 +96,7 @@ export const Footer: React.FC = () => {
                 <Youtube className="w-3.5 h-3.5" />
               </a>
               <a
-                href={assets.cvPdf}
+                href={withBasePath(assets.cvPdf)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30"

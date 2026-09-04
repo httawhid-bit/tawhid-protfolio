@@ -17,6 +17,7 @@ import {
   Download,
   GraduationCap,
 } from "lucide-react";
+import { withBasePath } from "@/lib/utils";
 
 export const Contact: React.FC = () => {
   const { contact, location, assets } = profileData;
@@ -263,7 +264,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <a
-                href={assets.cvPdf}
+                href={withBasePath(assets.cvPdf)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30"

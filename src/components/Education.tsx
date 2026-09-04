@@ -15,6 +15,8 @@ import {
   Download,
 } from "lucide-react";
 
+import { withBasePath } from "@/lib/utils";
+
 export const Education: React.FC = () => {
   const { education, qualifications, experiences, languages, reference, achievements, assets } = profileData;
 
@@ -48,7 +50,7 @@ export const Education: React.FC = () => {
           {/* Download CV Buttons */}
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href={assets.cvPdf}
+              href={withBasePath(assets.cvPdf)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-900/20 transition-all"
@@ -57,7 +59,7 @@ export const Education: React.FC = () => {
               <span>Academic CV (PDF)</span>
             </a>
             <a
-              href={assets.cvDocx}
+              href={withBasePath(assets.cvDocx)}
               download
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-obsidian-750 bg-white dark:bg-obsidian-850 hover:bg-slate-50 dark:hover:bg-obsidian-800 text-slate-700 dark:text-slate-300 transition-all"
             >

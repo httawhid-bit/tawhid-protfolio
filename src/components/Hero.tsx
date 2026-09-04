@@ -5,6 +5,7 @@ import Image from "next/image";
 import { profileData } from "@/data/profile";
 import { IdentityCard } from "./IdentityCard";
 import { IslamicPattern } from "./IslamicPattern";
+import { withBasePath } from "@/lib/utils";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -74,7 +75,7 @@ export const Hero: React.FC = () => {
               </a>
 
               <a
-                href={assets.cvPdf}
+                href={withBasePath(assets.cvPdf)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 transition-all active:scale-[0.98]"
