@@ -168,7 +168,7 @@ export const Hero: React.FC = () => {
               {!imageError ? (
                 <div className="relative w-full h-full">
                   <Image
-                    src={assets.profileImage}
+                    src={withBasePath(assets.profileImage)}
                     alt={`${name.en} (${name.bn}) - Profile Photo`}
                     fill
                     sizes="(max-width: 768px) 100vw, 360px"
