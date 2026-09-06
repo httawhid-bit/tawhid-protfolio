@@ -1,8 +1,12 @@
+"use client";
+
 import React from "react";
-import { researchQuestionsData } from "@/data/research";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { HelpCircle, Compass, Sparkles } from "lucide-react";
 
 export const Research: React.FC = () => {
+  const { research } = usePortfolioData();
+
   return (
     <section id="research" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -13,7 +17,7 @@ export const Research: React.FC = () => {
             <span>Intellectual Inquiries</span>
           </div>
           <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Questions I'm Exploring
+            Questions I&apos;m Exploring
           </h2>
           <p className="mt-2 text-base text-slate-600 dark:text-slate-400">
             Framing inquiries with deliberate curiosity rather than premature conclusions. These questions drive my reading, prototyping, and study.
@@ -22,7 +26,7 @@ export const Research: React.FC = () => {
 
         {/* Questions List */}
         <div className="mt-12 space-y-4">
-          {researchQuestionsData.map((item) => (
+          {research.map((item) => (
             <div
               key={item.id}
               className="group p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-obsidian-750/80 bg-white dark:bg-[#0f151d] shadow-sm hover:border-emerald-500/40 hover:bg-slate-50/60 dark:hover:bg-[#111922] transition-all"

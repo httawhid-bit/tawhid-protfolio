@@ -1,8 +1,12 @@
+"use client";
+
 import React from "react";
-import { interestsData } from "@/data/interests";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { BookOpen, Code, Palette, Sparkles, ArrowRight } from "lucide-react";
 
 export const Interests: React.FC = () => {
+  const { interests } = usePortfolioData();
+
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case "book-open":
@@ -36,7 +40,7 @@ export const Interests: React.FC = () => {
 
         {/* 4 Quadrants Grid */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {interestsData.map((category) => (
+          {interests.map((category) => (
             <div
               key={category.id}
               className="group p-8 rounded-3xl border border-slate-200 dark:border-obsidian-750/80 bg-white dark:bg-[#0f151d] shadow-sm hover:border-emerald-500/40 hover:bg-slate-50/60 dark:hover:bg-[#111922] transition-all duration-300 flex flex-col justify-between"

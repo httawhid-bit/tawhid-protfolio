@@ -1,10 +1,13 @@
+"use client";
+
 import React from "react";
-import { profileData } from "@/data/profile";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { timelineData } from "@/data/timeline";
 import { Compass, BookOpen, Laptop, Sparkles } from "lucide-react";
 
 export const About: React.FC = () => {
-  const { bio } = profileData;
+  const { profile } = usePortfolioData();
+  const { bio } = profile;
 
   return (
     <section id="about" className="py-24 relative overflow-hidden">

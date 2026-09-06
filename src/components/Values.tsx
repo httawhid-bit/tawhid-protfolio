@@ -1,8 +1,12 @@
+"use client";
+
 import React from "react";
-import { valuesData } from "@/data/values";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { ShieldCheck, HeartHandshake, Zap, Sparkles, Compass, Lightbulb } from "lucide-react";
 
 export const Values: React.FC = () => {
+  const { values } = usePortfolioData();
+
   const getIcon = (id: string) => {
     switch (id) {
       case "knowledge":
@@ -40,7 +44,7 @@ export const Values: React.FC = () => {
 
         {/* 6 Cards Grid */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {valuesData.map((val) => (
+          {values.map((val) => (
             <div
               key={val.id}
               className="group p-8 rounded-3xl border border-slate-200 dark:border-obsidian-750/80 bg-white dark:bg-[#0f151d] shadow-sm hover:border-emerald-500/40 hover:bg-slate-50/60 dark:hover:bg-[#111922] transition-all flex flex-col justify-between"
@@ -73,7 +77,7 @@ export const Values: React.FC = () => {
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 dark:border-obsidian-800 text-[11px] text-slate-500 font-mono">
-                Core Principle • 0{valuesData.indexOf(val) + 1}
+                Core Principle • 0{values.indexOf(val) + 1}
               </div>
             </div>
           ))}

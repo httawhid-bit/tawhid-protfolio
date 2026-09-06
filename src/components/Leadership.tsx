@@ -1,10 +1,13 @@
+"use client";
+
 import React from "react";
-import { profileData } from "@/data/profile";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { Users, Megaphone, CalendarCheck, Shield, CheckCircle2 } from "lucide-react";
 
 export const Leadership: React.FC = () => {
-  const { leadership } = profileData.bio;
-  const { education } = profileData;
+  const { profile } = usePortfolioData();
+  const { leadership } = profile.bio;
+  const { education } = profile;
 
   return (
     <section className="py-20 relative">

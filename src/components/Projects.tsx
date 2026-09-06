@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { projectsData, ProjectItem } from "@/data/projects";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
+import { ProjectItem } from "@/data/projects";
 import { ProjectModal } from "./ProjectModal";
 import { FolderGit2, ArrowUpRight, Cpu, Layers, Sparkles } from "lucide-react";
 
 export const Projects: React.FC = () => {
+  const { projects } = usePortfolioData();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
@@ -20,8 +22,8 @@ export const Projects: React.FC = () => {
 
   const filteredProjects =
     selectedCategory === "All"
-      ? projectsData
-      : projectsData.filter((p) => p.category === selectedCategory);
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
 
   const getStatusBadge = (status: ProjectItem["status"]) => {
     switch (status) {

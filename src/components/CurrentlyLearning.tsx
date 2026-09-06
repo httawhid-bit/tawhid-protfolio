@@ -1,8 +1,13 @@
+"use client";
+
 import React from "react";
-import { currentlyLearningData, LearningStatus } from "@/data/learning";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
+import { LearningStatus } from "@/data/learning";
 import { BookOpen, Sparkles, Activity } from "lucide-react";
 
 export const CurrentlyLearning: React.FC = () => {
+  const { learning } = usePortfolioData();
+
   const getStatusBadge = (status: LearningStatus) => {
     switch (status) {
       case "Building":
@@ -55,7 +60,7 @@ export const CurrentlyLearning: React.FC = () => {
 
         {/* Learning Cards Grid */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {currentlyLearningData.map((item) => {
+          {learning.map((item) => {
             const badge = getStatusBadge(item.status);
             return (
               <div

@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { articlesData, ArticleNote } from "@/data/articles";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
+import { ArticleNote } from "@/data/articles";
 import { ArticleModal } from "./ArticleModal";
 import { BookMarked, ArrowRight, Calendar, Clock } from "lucide-react";
 
 export const Writing: React.FC = () => {
+  const { articles } = usePortfolioData();
   const [activeNote, setActiveNote] = useState<ArticleNote | null>(null);
 
   return (
@@ -27,7 +29,7 @@ export const Writing: React.FC = () => {
 
         {/* Notes Grid */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {articlesData.map((note) => (
+          {articles.map((note) => (
             <article
               key={note.id}
               className="group p-7 rounded-3xl border border-slate-200 dark:border-obsidian-750/80 bg-white dark:bg-[#0f151d] shadow-sm hover:border-emerald-500/40 hover:bg-slate-50/60 dark:hover:bg-[#121922] transition-all flex flex-col justify-between"

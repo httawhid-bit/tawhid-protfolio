@@ -2,7 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
-import { profileData } from "@/data/profile";
+import Link from "next/link";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { navLinks } from "@/data/navigation";
 import { withBasePath } from "@/lib/utils";
 import {
@@ -16,10 +17,12 @@ import {
   Youtube,
   FileText,
   Download,
+  ShieldCheck,
 } from "lucide-react";
 
 export const Footer: React.FC = () => {
-  const { name, titles, location, contact, assets } = profileData;
+  const { profile } = usePortfolioData();
+  const { name, titles, location, contact, assets } = profile;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -204,9 +207,20 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-200 dark:border-obsidian-850 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© 2026 Mohammad Tawhid. All rights reserved.</p>
-          <p className="font-medium text-slate-600 dark:text-slate-400">
-            Built with curiosity, purpose &amp; continuous learning.
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="font-medium text-slate-600 dark:text-slate-400">
+              Built with curiosity, purpose &amp; continuous learning.
+            </p>
+            <span className="text-slate-300 dark:text-slate-700">&bull;</span>
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+              title="Admin Dashboard Portal"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+              <span>Admin Console</span>
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,10 +1,13 @@
+"use client";
+
 import React from "react";
-import { profileData } from "@/data/profile";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { IslamicPattern } from "./IslamicPattern";
 import { Quote } from "lucide-react";
 
 export const Philosophy: React.FC = () => {
-  const { philosophy } = profileData.bio;
+  const { profile } = usePortfolioData();
+  const { philosophy } = profile.bio;
 
   return (
     <section className="py-20 relative overflow-hidden">

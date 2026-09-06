@@ -3,10 +3,11 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { navLinks } from "@/data/navigation";
+import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageBadge } from "./LanguageBadge";
 import { withBasePath } from "@/lib/utils";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, ShieldCheck } from "lucide-react";
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -77,15 +78,23 @@ export const Navbar: React.FC = () => {
             ))}
           </nav>
 
-          {/* Right Actions: Language, Theme Toggle, CTA */}
+          {/* Right Actions: Language, Theme Toggle, Admin Link, CTA */}
           <div className="hidden md:flex items-center gap-3">
             <LanguageBadge />
             <ThemeToggle />
+            <Link
+              href="/admin"
+              className="p-2 rounded-xl border border-slate-200 dark:border-obsidian-750 bg-slate-50/80 dark:bg-obsidian-850/60 text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/30 transition-colors"
+              title="Admin Dashboard Portal"
+              aria-label="Admin Dashboard"
+            >
+              <ShieldCheck className="w-4 h-4" />
+            </Link>
             <a
               href="#contact"
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm shadow-emerald-900/30 hover:shadow-emerald-900/50 transition-all active:scale-[0.98]"
             >
-              <span>Let's Connect</span>
+              <span>Let&apos;s Connect</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -119,13 +128,21 @@ export const Navbar: React.FC = () => {
                 {link.label}
               </a>
             ))}
-            <div className="pt-4 mt-2 border-t border-obsidian-750 flex flex-col gap-3">
+            <div className="pt-4 mt-2 border-t border-slate-200 dark:border-obsidian-750 flex flex-col gap-3">
+              <Link
+                href="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-semibold rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-all"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Admin Console</span>
+              </Link>
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full text-center py-3 text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg transition-all"
               >
-                Let's Connect
+                Let&apos;s Connect
               </a>
             </div>
           </nav>

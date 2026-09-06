@@ -2,22 +2,23 @@
 
 import React, { useState } from "react";
 import {
-  creativeWorksData,
   creativeCategories,
   CreativeItem,
   CreativeCategory,
 } from "@/data/creative";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { IslamicPattern } from "./IslamicPattern";
 import { Palette, Eye, X, Tag, Calendar, Layers } from "lucide-react";
 
 export const CreativeWork: React.FC = () => {
+  const { creative } = usePortfolioData();
   const [activeCategory, setActiveCategory] = useState<CreativeCategory>("All");
   const [previewItem, setPreviewItem] = useState<CreativeItem | null>(null);
 
   const filteredItems =
     activeCategory === "All"
-      ? creativeWorksData
-      : creativeWorksData.filter((item) => item.category === activeCategory);
+      ? creative
+      : creative.filter((item) => item.category === activeCategory);
 
   return (
     <section id="creative" className="py-24 relative">

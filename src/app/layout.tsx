@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Amiri } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { PortfolioDataProvider } from "@/context/PortfolioDataContext";
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -66,7 +67,9 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body className="font-sans min-h-screen bg-[#f8faf8] dark:bg-[#080c10] text-[#0f172a] dark:text-[#f1f5f9] antialiased selection:bg-emerald-500/20">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <PortfolioDataProvider>{children}</PortfolioDataProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

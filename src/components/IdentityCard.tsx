@@ -1,9 +1,12 @@
+"use client";
+
 import React from "react";
-import { profileData } from "@/data/profile";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { GraduationCap, MapPin, Award, BookOpen, Clock, ShieldCheck, Mail, Phone } from "lucide-react";
 
 export const IdentityCard: React.FC<{ className?: string }> = ({ className = "" }) => {
-  const { name, education, location, titles, contact } = profileData;
+  const { profile } = usePortfolioData();
+  const { name, education, location, titles, contact } = profile;
 
   return (
     <div

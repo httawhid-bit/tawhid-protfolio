@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { profileData } from "@/data/profile";
 import {
   Mail,
   Github,
@@ -18,9 +17,11 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { withBasePath } from "@/lib/utils";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 
 export const Contact: React.FC = () => {
-  const { contact, location, assets } = profileData;
+  const { profile, addInboxMessage } = usePortfolioData();
+  const { contact, location, assets } = profile;
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [formSent, setFormSent] = useState(false);
@@ -45,6 +46,14 @@ export const Contact: React.FC = () => {
 
   const handleFakeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (formState.name && formState.email && formState.message) {
+      addInboxMessage({
+        name: formState.name,
+        email: formState.email,
+        subject: formState.subject || "General Inquiry",
+        message: formState.message,
+      });
+    }
     setFormSent(true);
     setTimeout(() => {
       setFormSent(false);

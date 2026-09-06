@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { profileData } from "@/data/profile";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import { IdentityCard } from "./IdentityCard";
 import { IslamicPattern } from "./IslamicPattern";
 import { withBasePath } from "@/lib/utils";
@@ -20,7 +20,8 @@ import {
 } from "lucide-react";
 
 export const Hero: React.FC = () => {
-  const { name, titles, bio, assets, contact } = profileData;
+  const { profile } = usePortfolioData();
+  const { name, titles, bio, assets, contact } = profile;
   const [imageError, setImageError] = useState(false);
 
   return (

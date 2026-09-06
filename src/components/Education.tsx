@@ -1,5 +1,7 @@
+"use client";
+
 import React from "react";
-import { profileData } from "@/data/profile";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
 import {
   GraduationCap,
   Landmark,
@@ -18,7 +20,8 @@ import {
 import { withBasePath } from "@/lib/utils";
 
 export const Education: React.FC = () => {
-  const { education, qualifications, experiences, languages, reference, achievements, assets } = profileData;
+  const { profile } = usePortfolioData();
+  const { education, qualifications, experiences, languages, reference, achievements, assets } = profile;
 
   const syllabusThemes = [
     "Ulum al-Qur'an (Sciences of the Qur'an & Exegesis)",

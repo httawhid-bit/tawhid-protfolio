@@ -1,8 +1,13 @@
+"use client";
+
 import React from "react";
-import { toolsData, ProficiencyLabel } from "@/data/stack";
+import { usePortfolioData } from "@/context/PortfolioDataContext";
+import { ProficiencyLabel } from "@/data/stack";
 import { Wrench, CheckCircle, Compass, Terminal } from "lucide-react";
 
 export const TechStack: React.FC = () => {
+  const { stack } = usePortfolioData();
+
   const getBadgeStyle = (status: ProficiencyLabel) => {
     switch (status) {
       case "Working With":
@@ -36,7 +41,7 @@ export const TechStack: React.FC = () => {
         {/* Categories Stack */}
         <div className="mt-12 space-y-10">
           {categories.map((cat) => {
-            const items = toolsData.filter((t) => t.category === cat);
+            const items = stack.filter((t) => t.category === cat);
             return (
               <div key={cat}>
                 <div className="flex items-center gap-3 mb-4">
